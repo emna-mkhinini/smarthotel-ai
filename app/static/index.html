@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM Lab 5DS </title>
+<title>SmartHotel AI</title>
 <style>
   :root { color-scheme: light dark; --bord: #8884; --accent: #2563eb; }
   * { box-sizing: border-box; }
@@ -24,15 +24,65 @@
   textarea { flex: 1; resize: none; height: 46px; }
   button { font: inherit; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
+
+:root {
+    color-scheme: light;
+    --accent: #17483d;
+    --bord: #d8d2c4;
+}
+body {
+    background: #f7f4ed;
+    color: #24352f;
+}
+header {
+    background: #123b34;
+    color: white;
+    padding: 22px;
+    box-shadow: 0 4px 15px #0002;
+}
+header h1 {
+    color: #e9c78c;
+    font-size: 23px;
+}
+.assistant {
+    background: white;
+    border: 1px solid #ddd6c7;
+    box-shadow: 0 3px 10px #0001;
+}
+.user {
+    background: #17483d;
+    color: white;
+}
+button {
+    background: #17483d;
+    border-radius: 12px;
+}
+textarea {
+    background: white;
+    border-radius: 12px;
+}
+#code {
+    background: white;
+    color: #123b34;
+}
+
 </style>
 </head>
 <body>
 <header>
-  <h1> ChatBOT Polytech Abdallah Khemais</h1>
+  <h1>SmartHotel AI - Votre concierge intelligent</h1>
   <span id="etat">connexion…</span>
   <input id="code" type="password" placeholder="Code d'accès" autocomplete="off">
 </header>
-<main id="fil"></main>
+<main id="fil">
+    <div style="text-align:center;padding:25px">
+        <h2>Bienvenue chez SmartHotel AI</h2>
+        <p>Votre assistant intelligent pour un sejour ideal.</p>
+    </div>
+    <div class="msg assistant">
+        Bonjour ! Comment puis-je vous aider ?
+    </div>
+    </main>
 <form id="saisie">
   <textarea id="question" placeholder="Posez une question…" required></textarea>
   <button id="envoyer">Envoyer</button>
