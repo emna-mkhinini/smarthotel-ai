@@ -33,6 +33,11 @@ jobs:
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
       - name: Déployer le modèle décrit dans deploy/modele.env
         run: bash deploy/deployer_modele.sh
+      - name: Déployer la nouvelle version
+        run: |
+          cp docker-compose.yml /opt/llm/docker-compose.yml
+          sed -i "s|^APP_IMAGE=.*|APP_IMAGE=$IMAGE|" /opt/llm/.env
+          cd /opt/llm && docker compose up -d --no-build
       - name: Vérifier la version et le modèle
         run: |
           source deploy/modele.env
