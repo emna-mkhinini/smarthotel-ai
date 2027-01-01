@@ -65,3 +65,9 @@ Toutes les chambres sont non-fumeurs.
 
 Les paiements sont acceptés en espèces et par carte bancaire.
 EOF
+
+## Événements
+
+SmartHotel organise une soirée musicale le 15 janvier 2027,
+de 20h00 à 23h00, au restaurant principal de l'hôtel.
+L'entrée est gratuite pour les clients de SmartHotel.
