@@ -19,12 +19,17 @@ La pile `llm-lab` est active (`UPDATE_COMPLETE`). Le serveur héberge Docker Com
 
 ## 2. Lab 5 — Intégration et déploiement continus
 
-Le pipeline GitHub Actions exécute les tests avant le déploiement, construit l'image Docker, la publie dans ECR et déploie l'application sur EC2. Le commit `3af95bd` a été déployé avec succès. Le blocage du déploiement sur échec de test est également démontré à la section 8. L'historique complet du Lab 5 initial reste à joindre s'il est disponible.
+Le pipeline GitHub Actions exécute les tests avant le déploiement, construit l'image Docker, la publie dans ECR et déploie l'application sur EC2. Le commit `3af95bd` a été déployé avec succès. Le blocage du déploiement sur échec de test a été vérifié avec le commit `719cb22` : la limite de taille des messages, portée à 400 000 caractères, fait échouer le job `test`, et `deploy` est ignoré. Le commit `542f364` rétablit la limite de 4 000 et le pipeline repasse au vert. Un second blocage est présenté à la section 8.
 
 
 **Pipeline réussi : tests et déploiement**
 
 ![Pipeline réussi : tests et déploiement](captures/02-cicd.png)
+
+
+**Workflow #6 : test échoué, déploiement ignoré**
+
+![Workflow #6 : test échoué, déploiement ignoré](captures/43-lab5-test-rouge.png)
 
 ## 3. Lab 6 — Modèle affiné
 
@@ -160,7 +165,11 @@ Le bucket `llm-lab-modeles-115345364139` est versionné. Le modèle v1 (1,9 Gio)
 
 ![API et Ollama : eps-assistant:v1 prêt](captures/22-v1-actif.png)
 
-La preuve spécifique du premier téléchargement automatique de v1 (journal déplié) et la capture de son en-tête web restent à joindre si disponibles. L'API confirme néanmoins le modèle versionné en service.
+Le premier téléchargement automatique de v1 a eu lieu pendant le workflow #13 (commit `a2d5469`) : téléchargement depuis S3, empreinte `OK`, puis création dans Ollama, en 41 s. Ce workflow a ensuite échoué à l'étape de vérification (section 7). Le workflow #14 a donc trouvé v1 déjà présent. La capture de l'en-tête web de v1 n'est pas disponible; l'API confirme le modèle versionné en service.
+
+**Premier téléchargement automatique de v1 : SHA-256 OK**
+
+![Premier téléchargement automatique de v1 : SHA-256 OK](captures/42-v1-premier-telechargement.png)
 
 ### Questions de lecture du script (partie 4)
 
@@ -302,8 +311,8 @@ La base de connaissances finale concerne le Tunis Marriott Hotel. Les sources d�
 | Navette | 55 DT par trajet | 0,73 |
 | Petit-déjeuner | Payant | 0,74 |
 
-**Limite :** la réponse sur la navette a ajouté des coordonnées non confirmées; il faut les retirer ou les contrôler avant utilisation. Les scores de similarité ne garantissent pas la vérité de chaque phrase. Les six réponses sont des observations du chatbot; la base complète et les conditions tarifaires doivent rester vérifiables sur le site officiel.
+**Limite :** la réponse sur la navette a ajouté des coordonnées non confirmées; elles ne figurent pas dans la base documentaire. Le passage sur la navette a ensuite été complété avec le numéro de l'hôtel pour limiter ce type d'ajout. Les scores de similarité ne garantissent pas la vérité de chaque phrase. Les six réponses sont des observations du chatbot; la base complète et les conditions tarifaires doivent rester vérifiables sur le site officiel.
 
 ## 11. État du rendu
 
-Le travail technique est démontré par les captures disponibles, avec les réserves de preuve signalées aux sections 1, 2, 3 et 5 (notamment les en-têtes historiques du Lab 6 et de v1). Le bonus de bascule directe depuis l'interface et le bonus de fine-tuning personnel sur Colab ne sont pas revendiqués. Les sources et consignes de référence sont dans le [guide officiel d'évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md).
+Le travail technique est démontré par les captures disponibles, avec les réserves de preuve signalées aux sections 1, 3 et 5 (sortie `Outputs` de CloudFormation, en-têtes web du Lab 6 et de v1). Le bonus de bascule directe entre v1 et v2 depuis l'instance et le bonus de fine-tuning personnel sur Colab ne sont pas revendiqués. Les sources et consignes de référence sont dans le [guide officiel d'évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md).

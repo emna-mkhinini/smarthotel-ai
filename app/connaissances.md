@@ -4,7 +4,7 @@
 > Sources officielles, consultées le 2 janvier 2027 :
 > https://www.marriott.com/en-us/hotels/tunmc-tunis-marriott-hotel/rooms/
 > https://www.marriott.com/en-us/hotels/tunmc-tunis-marriott-hotel/dining/
-> > https://www.marriott.com/fr/hotels/tunmc-tunis-marriott-hotel/overview/
+> https://www.marriott.com/fr/hotels/tunmc-tunis-marriott-hotel/overview/
 > N'ajouter ici que des informations vérifiées sur le site officiel.
 
 ## Présentation et contact
@@ -56,7 +56,7 @@ Le check-out doit être effectué avant 12h00.
 ## Transport et navette aéroport
 
 La navette aéroport du Tunis Marriott Hotel coûte
-55 DT par trajet. Une réservation est obligatoire.
+55 DT par trajet. La réservation est obligatoire, auprès de l'hôtel au +216 31 220 022.
 
 L'aéroport de Tunis-Carthage se trouve à 4 km
 du Tunis Marriott Hotel.
