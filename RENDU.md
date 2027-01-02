@@ -10,12 +10,16 @@ SmartHotel AI est un projet étudiant indépendant, non affilié à Marriott. Il
 
 ## 1. Lab 4 — Infrastructure CloudFormation
 
-La pile `llm-lab` est active (`UPDATE_COMPLETE`). Le serveur héberge Docker Compose, Ollama et l'API FastAPI. La capture suivante montre la pile et l'état du service. La sortie détaillée `Outputs` de CloudFormation et le test de l'interface au moment de la création initiale restent à joindre si disponibles.
+La pile `llm-lab` est active (`UPDATE_COMPLETE`). Le serveur héberge Docker Compose, Ollama et l'API FastAPI. La capture suivante montre la pile et l'état du service. La seconde capture montre la sortie `Outputs`, relevée le 2 janvier 2027 : l'identifiant de l'instance et l'adresse de l'interface. La capture de l'interface au moment de la création initiale n'est pas disponible; l'interface en service est présentée à la section 8.
 
 
 **État de la pile et de l’API**
 
 ![État de la pile et de l’API](captures/01-cloudformation.png)
+
+**Sorties de la pile : InstanceId et Url**
+
+![Sorties de la pile : InstanceId et Url](captures/44-cloudformation-outputs.png)
 
 ## 2. Lab 5 — Intégration et déploiement continus
 
@@ -302,6 +306,10 @@ La base de connaissances finale concerne le Tunis Marriott Hotel. Les sources d�
 
 ![Tests : navette et petit-déjeuner](captures/41-test-navette-petit-dejeuner.png)
 
+**Navette après correction de la base documentaire**
+
+![Navette après correction de la base documentaire](captures/45-test-navette-corrigee.png)
+
 | Question | Réponse principale observée | Meilleur score |
 |---|---|---:|
 | L'Onzième Grill | 19h–23h30 | 0,76 |
@@ -311,8 +319,8 @@ La base de connaissances finale concerne le Tunis Marriott Hotel. Les sources d�
 | Navette | 55 DT par trajet | 0,73 |
 | Petit-déjeuner | Payant | 0,74 |
 
-**Limite :** la réponse sur la navette a ajouté des coordonnées non confirmées; elles ne figurent pas dans la base documentaire. Le passage sur la navette a ensuite été complété avec le numéro de l'hôtel pour limiter ce type d'ajout. Les scores de similarité ne garantissent pas la vérité de chaque phrase. Les six réponses sont des observations du chatbot; la base complète et les conditions tarifaires doivent rester vérifiables sur le site officiel.
+**Limite :** la réponse sur la navette a ajouté des coordonnées non confirmées; elles ne figurent pas dans la base documentaire. Le passage sur la navette a ensuite été complété avec le numéro de l'hôtel (commit `ccde577`). Lors d'un nouveau test, la réponse donne 55 DT et le numéro de la base, sans coordonnées ajoutées. Un seul essai ne garantit pas toutes les réponses. Les scores de similarité ne garantissent pas la vérité de chaque phrase. Les six réponses sont des observations du chatbot; la base complète et les conditions tarifaires doivent rester vérifiables sur le site officiel.
 
 ## 11. État du rendu
 
-Le travail technique est démontré par les captures disponibles, avec les réserves de preuve signalées aux sections 1, 3 et 5 (sortie `Outputs` de CloudFormation, en-têtes web du Lab 6 et de v1). Le bonus de bascule directe entre v1 et v2 depuis l'instance et le bonus de fine-tuning personnel sur Colab ne sont pas revendiqués. Les sources et consignes de référence sont dans le [guide officiel d'évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md).
+Le travail technique est démontré par les captures disponibles, avec les réserves de preuve signalées aux sections 1, 3 et 5 (interface à la création initiale, en-têtes web du Lab 6 et de v1). Le bonus de bascule directe entre v1 et v2 depuis l'instance et le bonus de fine-tuning personnel sur Colab ne sont pas revendiqués. Les sources et consignes de référence sont dans le [guide officiel d'évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md).
