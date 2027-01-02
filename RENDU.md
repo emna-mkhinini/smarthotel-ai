@@ -345,6 +345,8 @@ Les deux modèles étaient déjà dans Ollama : aucun téléchargement n'a eu li
 
 Les deux réponses sont identiques et s'appuient sur les mêmes passages : sur cette question, l'information vient du RAG et non du modèle.
 
+**Quel modèle était en service après le commit suivant ?** v1 était actif par bascule directe (dernière capture). Le commit `ff5d1bf` a modifié seulement `RENDU.md` et les captures. Après le pipeline, `mon-assistant:v2` était de nouveau en service : le job `deploy` relit `deploy/modele.env`, qui décrit toujours v2, et réécrit le fichier `.env` de l'instance. L'étape « Vérifier la version et le modèle » a réussi; elle échoue si le modèle actif n'est pas celui de `deploy/modele.env`.
+
 **Pourquoi préférer la bascule par commit en production ?** Le commit garde une trace (auteur, date, modèle), passe par les tests et le contrôle du pipeline, et peut être rejoué pour un retour arrière. La bascule directe modifie seulement le fichier `.env` de l'instance : Git ne la connaît pas, et le déploiement suivant l'écrase. Elle reste utile pour une démonstration ou une comparaison rapide.
 
 ## 12. État du rendu
