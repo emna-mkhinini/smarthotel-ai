@@ -482,10 +482,14 @@ L’empreinte correspond à la sortie de l’étape 10 du [notebook exécuté](r
 
 ![Notebook exécuté hotel_fine_tuning_colab.ipynb publié](captures/72-notebook.png)
 
-**Réserve :** la capture disponible montre le nom du modèle sous les réponses, mais pas simultanément l’en-tête complet demandé par le professeur. Ajouter une capture complète avec `smarthotel-marriott:v2` dans l’en-tête et une réponse, sans afficher le code d’accès. L’API et les logs confirment déjà l’activation.
+**Interface avec le modèle personnel : `smarthotel-marriott:v2` dans l'en-tête, version `9ebf59f`, RAG prêt**
+
+![Interface avec le modèle personnel dans l'en-tête](captures/73-interface-modele-personnel.png)
+
+La réponse (199 chambres et suites) correspond au fait présent dans les données d'entraînement du notebook et dans la base documentaire du RAG.
 
 ### Bilan
 
-Le modèle personnel est en service avec le RAG sur 19 passages. Les résultats EPS, hôtel fictif et hôtel réel sont distincts. Le fine-tuning et le RAG réduisent les erreurs sans garantir leur disparition. Les preuves des parties obligatoires et des deux bonus sont présentées, avec les réserves signalées aux sections 1 et 3 (interface à la création initiale, en-tête web du Lab 6) et dans cette section (en-tête avec le modèle personnel) ; leur validation et la note relèvent de l’enseignant.
+Le modèle personnel est en service avec le RAG sur 19 passages. Les résultats EPS, hôtel fictif et hôtel réel sont distincts. Le fine-tuning et le RAG réduisent les erreurs sans garantir leur disparition. Les preuves des parties obligatoires et des deux bonus sont présentées, avec les réserves signalées aux sections 1 et 3 (interface à la création initiale, en-tête web du Lab 6) ; leur validation et la note relèvent de l’enseignant.
 
 Sources : [Guide d’évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md), [Bonus](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/bonus.md), [Marriott](https://www.marriott.com/fr/hotels/tunmc-tunis-marriott-hotel/overview/).
