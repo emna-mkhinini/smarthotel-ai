@@ -6,7 +6,7 @@
 **Dépôt :** [smarthotel-ai](https://github.com/emna-mkhinini/smarthotel-ai)  
 **Date de rédaction :** 2 janvier 2027
 
-SmartHotel AI est un projet étudiant indépendant, non affilié à Marriott. Il répond aux questions à partir d'une base documentaire issue du site officiel de l'hôtel. Il ne réalise pas de réservations. Les premiers essais RAG ont utilisé un hôtel fictif; les mesures de ces essais sont distinguées des tests sur les données réelles. Les deux modèles GGUF versionnés sont fournis par l'enseignant (voie B), et non entraînés personnellement sur les données Marriott.
+SmartHotel AI est un projet étudiant indépendant, non affilié à Marriott. Il répond aux questions à partir d'une base documentaire issue du site officiel de l'hôtel. Il ne réalise pas de réservations. Les premiers essais RAG ont utilisé un hôtel fictif; les mesures de ces essais sont distinguées des tests sur les données réelles. Les deux premiers modèles proviennent de l’enseignant (voie B). Le modèle final `smarthotel-marriott:v2` a ensuite été entraîné personnellement (Bonus B).
 
 ## 1. Lab 4 — Infrastructure CloudFormation
 
@@ -271,7 +271,7 @@ L'interface finale présente une palette verte et dorée, un bandeau, un logo, d
 
 **2. À quoi sert SHA-256 ?** L'empreinte attendue est comparée à celle du fichier téléchargé. Une différence arrête le déploiement avant modification de `.env`. Si un tag existe déjà localement, notre script le réutilise sans revérifier l'objet distant; il faut donc traiter les versions publiées comme immuables.
 
-**3. Pourquoi une URL présignée pour Colab ?** Elle autorise temporairement l'envoi d'un objet déterminé vers S3 sans communiquer les clés AWS au notebook. Le lien doit rester confidentiel pendant sa validité. Cette technique est expliquée dans le notebook; nous avons choisi la voie B et n'avons pas effectué d'envoi depuis Colab.
+**3. Pourquoi une URL présignée pour Colab ?** Elle autorise temporairement l'envoi d'un objet déterminé vers S3 sans communiquer les clés AWS au notebook. Le lien doit rester confidentiel pendant sa validité. Cette technique a ensuite été utilisée pour le modèle personnel (Bonus B), avec `getpass` pour masquer l’URL.
 
 **4. Pourquoi versionner le bucket malgré les chemins v1/v2 ?** Les chemins identifient les versions fonctionnelles; le versionnement S3 conserve les versions successives d'un même objet, notamment en cas d'écrasement ou de suppression ordinaire, et permet une récupération si les permissions et la rétention le permettent.
 
@@ -349,6 +349,143 @@ Les deux réponses sont identiques et s'appuient sur les mêmes passages : sur c
 
 **Pourquoi préférer la bascule par commit en production ?** Le commit garde une trace (auteur, date, modèle), passe par les tests et le contrôle du pipeline, et peut être rejoué pour un retour arrière. La bascule directe modifie seulement le fichier `.env` de l'instance : Git ne la connaît pas, et le déploiement suivant l'écrase. Elle reste utile pour une démonstration ou une comparaison rapide.
 
-## 12. État du rendu
+**Le nom du modèle, `mon-assistant:v2`, affiché sous une réponse**
 
-Le travail technique est démontré par les captures disponibles, avec les réserves de preuve signalées aux sections 1 et 3 (interface à la création initiale, en-tête web du Lab 6). Le bonus A (bascule directe) est présenté à la section 11. Le bonus B (fine-tuning personnel sur Colab) n'est pas revendiqué. Les sources et consignes de référence sont dans le [guide officiel d'évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md).
+![Le nom du modèle affiché sous une réponse](captures/49-signature-modele.png)
+
+Depuis le commit `a7e9446`, `deploy/modele.env` décrit `smarthotel-marriott:v2` (section 12) : c'est ce modèle que le pipeline remet en service après chaque commit.
+
+## 12. Bonus B — Fine-tuning personnel sur Marriott
+
+### Données et entraînement
+
+- Llama 3.2 3B Instruct ; Colab Tesla T4, 14,6 Go ; `SOURCE = "perso"`.
+- 40 faits et 5 refus, 180 exemples d’entraînement et 45 formulations de test prévues ; 10 questions effectivement évaluées.
+- LoRA : rang 16, 6 époques, batch 4, taux 0,0002 ; 24 313 856 paramètres entraînables sur 3 237 063 680 (0,75 %), 10,2 Go de mémoire GPU, 166 s.
+
+| Époque | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Perte | 1,033 | 0,185 | 0,055 | 0,017 | 0,004 | **0,003** |
+
+Objectif de perte finale inférieur à 0,05 atteint. Une perte faible ne garantit pas la généralisation.
+
+| Indicateur (10 questions) | Avant | Après |
+|---|---:|---:|
+| Rappel moyen | 43,6 % | **96 %** |
+| Rappel > 80 % | 0/10 | 9/10 |
+| Durée totale | 40 s | 13 s |
+
+Gain : +52,4 points. Le classement hôtelier reste incorrect dans un exemple ; le rappel lexical ne garantit pas l’exactitude.
+
+**Configuration de Colab : GPU T4**
+
+![Configuration de Colab : GPU T4](captures/50-config-gpu.png)
+
+**Tesla T4, 14,6 Go**
+
+![Tesla T4, 14,6 Go](captures/51-gpu-t4.png)
+
+**Transformers 4.57.6 et PEFT 0.21.3 ; avertissements de dépendances non bloquants**
+
+![Transformers 4.57.6 et PEFT 0.21.3 ; avertissements de dépendances non bloquants](captures/52-bibliotheques.png)
+
+**40 faits et 5 refus ; contrôle des questions uniques**
+
+![40 faits et 5 refus ; contrôle des questions uniques](captures/53-dataset.png)
+
+**Cellule de chargement de Llama 3.2 3B Instruct**
+
+![Cellule de chargement de Llama 3.2 3B Instruct](captures/54-code-modele.png)
+
+**Téléchargement et chargement des checkpoints à 100 %**
+
+![Téléchargement et chargement des checkpoints à 100 %](captures/55-chargement.png)
+
+**Avant : rappel 43,6 %, 0/10 au-dessus de 80 %, 40 s**
+
+![Avant : rappel 43,6 %, 0/10 au-dessus de 80 %, 40 s](captures/56-avant.png)
+
+**Six époques LoRA : perte finale 0,003, durée 166 s**
+
+![Six époques LoRA : perte finale 0,003, durée 166 s](captures/57-lora.png)
+
+**Structure des adaptateurs LoRA**
+
+![Structure des adaptateurs LoRA](captures/58-adaptateurs.png)
+
+**Adresse et téléphone améliorés ; classement hôtelier encore incorrect**
+
+![Adresse et téléphone améliorés ; classement hôtelier encore incorrect](captures/59-comparaison.png)
+
+**Après : rappel 96 %, 9/10 au-dessus de 80 %, 13 s**
+
+![Après : rappel 96 %, 9/10 au-dessus de 80 %, 13 s](captures/60-apres.png)
+
+**Fusion LoRA et export GGUF float16 réussis**
+
+![Fusion LoRA et export GGUF float16 réussis](captures/61-fusion-conversion.png)
+
+**Quantification Q4_K_M : GGUF personnel de 1,9 Gio**
+
+![Quantification Q4_K_M : GGUF personnel de 1,9 Gio](captures/62-quantification.png)
+
+**Modèle et connaissances sauvegardés dans Google Drive**
+
+![Modèle et connaissances sauvegardés dans Google Drive](captures/63-drive.png)
+
+### Publication et chaîne de preuves
+
+Le modèle fusionné et quantifié en GGUF Q4_K_M est sauvegardé dans Drive et envoyé à S3 par URL présignée. Le modèle final est publié le 2 janvier 2027 à 14:14:16 UTC (2 019 377 312 octets), puis déployé au commit `a7e9446`.
+
+```text
+MODEL_NOM=smarthotel-marriott
+MODEL_VERSION=v2
+MODEL_S3=s3://llm-lab-modeles-115345364139/smarthotel-marriott/v2/model.gguf
+MODEL_SHA256=448d31e5dff64c4bda89c7add7a37b9b847ffe8db71d91c5254c9af4d482aae1
+```
+
+L’empreinte correspond à la sortie de l’étape 10 du [notebook exécuté](rendu/hotel_fine_tuning_colab.ipynb) et au [fichier de configuration du modèle](https://github.com/emna-mkhinini/smarthotel-ai/blob/a7e9446/deploy/modele.env). Elle diffère des deux modèles fournis (08cf3dd1… et 1c66c4ac…). Le pipeline a vérifié l’intégrité : `/opt/llm/.modele-en-cours.gguf: OK`.
+
+**Envoi S3 en 48 s ; empreinte complète dans le notebook**
+
+![Envoi S3 en 48 s ; empreinte complète dans le notebook](captures/64-envoi-colab.png)
+
+**Objet de 2 019 377 312 octets, publié le 02/01/2027 à 14:14:16 UTC**
+
+![Objet de 2 019 377 312 octets, publié le 02/01/2027 à 14:14:16 UTC](captures/70-publication-s3.png)
+
+**Pipeline en attente du runner auto-hébergé**
+
+![Pipeline en attente du runner auto-hébergé](captures/65-attente-runner.png)
+
+**Diagnostic : runner hors ligne, reprise confirmée par le déploiement suivant**
+
+![Diagnostic : runner hors ligne, reprise confirmée par le déploiement suivant](captures/66-runner-offline.png)
+
+**Téléchargement S3, SHA-256 OK, création dans Ollama ; job réussi en 1 min 13 s**
+
+![Téléchargement S3, SHA-256 OK, création dans Ollama ; job réussi en 1 min 13 s](captures/67-pipeline-sha.png)
+
+**a7e9446 : smarthotel-marriott:v2 prêt, RAG actif, 19 passages**
+
+![a7e9446 : smarthotel-marriott:v2 prêt, RAG actif, 19 passages](captures/68-api-personnel.png)
+
+**199 chambres, check-in 15h, téléphone officiel ; modèle indiqué sous les réponses**
+
+![199 chambres, check-in 15h, téléphone officiel ; modèle indiqué sous les réponses](captures/69-reponses-personnelles.png)
+
+**Création du dossier rendu sur GitHub**
+
+![Création du dossier rendu sur GitHub](captures/71-dossier-rendu.png)
+
+**Notebook exécuté hotel_fine_tuning_colab.ipynb publié**
+
+![Notebook exécuté hotel_fine_tuning_colab.ipynb publié](captures/72-notebook.png)
+
+**Réserve :** la capture disponible montre le nom du modèle sous les réponses, mais pas simultanément l’en-tête complet demandé par le professeur. Ajouter une capture complète avec `smarthotel-marriott:v2` dans l’en-tête et une réponse, sans afficher le code d’accès. L’API et les logs confirment déjà l’activation.
+
+### Bilan
+
+Le modèle personnel est en service avec le RAG sur 19 passages. Les résultats EPS, hôtel fictif et hôtel réel sont distincts. Le fine-tuning et le RAG réduisent les erreurs sans garantir leur disparition. Les preuves des parties obligatoires et des deux bonus sont présentées, avec les réserves signalées aux sections 1 et 3 (interface à la création initiale, en-tête web du Lab 6) et dans cette section (en-tête avec le modèle personnel) ; leur validation et la note relèvent de l’enseignant.
+
+Sources : [Guide d’évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md), [Bonus](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/bonus.md), [Marriott](https://www.marriott.com/fr/hotels/tunmc-tunis-marriott-hotel/overview/).

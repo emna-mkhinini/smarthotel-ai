@@ -12,10 +12,11 @@ SmartHotel AI répond aux questions sur l'hôtel à partir d'une base documentai
 | --- | --- |
 | Application | API FastAPI et interface web, Ollama, Docker Compose sur EC2 |
 | RAG | `bge-m3`, 19 passages dans [`app/connaissances.md`](app/connaissances.md) |
-| Modèles | `eps-assistant:v1` et `mon-assistant:v2`, fournis par l'enseignant (voie B), dans un registre S3 versionné |
+| Modèles | `smarthotel-marriott:v2`, entraîné sur les données de l'hôtel, en service ; `eps-assistant:v1` et `mon-assistant:v2`, fournis par l'enseignant (voie B) ; registre S3 versionné |
 | Pipeline | Tests, image dans ECR, déploiement du modèle et de l'application, vérification : [`ci-cd.yml`](.github/workflows/ci-cd.yml) |
 | Modèle en service | Décrit dans [`deploy/modele.env`](deploy/modele.env) ; retour arrière par relance d'un workflow |
 | Bonus A | Bascule directe entre [`v1.env`](deploy/v1.env) et [`v2.env`](deploy/v2.env) |
+| Bonus B | Fine-tuning LoRA personnel dans Colab : [notebook exécuté](rendu/hotel_fine_tuning_colab.ipynb) ; rappel moyen de 43,6 % à 96 % sur 10 questions de test |
 
 Le projet est construit à partir du kit de TP [llm-lab](https://github.com/nevermind78/llm-lab), dont la présentation suit.
 
