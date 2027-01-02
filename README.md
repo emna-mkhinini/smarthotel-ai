@@ -1,4 +1,27 @@
-# LLM Lab — kit de TP AWS Academy
+# SmartHotel AI — concierge intelligent du Tunis Marriott Hotel
+
+Projet de déploiement IA sur AWS Academy, réalisé par **Emna Mkhinini**. Enseignant : Monsieur Abdallah Khemais. Année universitaire 2026–2027.
+
+**[Lire le rendu : RENDU.md](RENDU.md)**
+
+SmartHotel AI répond aux questions sur l'hôtel à partir d'une base documentaire et affiche ses sources. C'est un projet étudiant, non affilié à Marriott : les informations sont à confirmer sur marriott.com.
+
+![Interface de SmartHotel AI](captures/36-interface-finale.png)
+
+| Élément | Réalisation |
+| --- | --- |
+| Application | API FastAPI et interface web, Ollama, Docker Compose sur EC2 |
+| RAG | `bge-m3`, 19 passages dans [`app/connaissances.md`](app/connaissances.md) |
+| Modèles | `eps-assistant:v1` et `mon-assistant:v2`, fournis par l'enseignant (voie B), dans un registre S3 versionné |
+| Pipeline | Tests, image dans ECR, déploiement du modèle et de l'application, vérification : [`ci-cd.yml`](.github/workflows/ci-cd.yml) |
+| Modèle en service | Décrit dans [`deploy/modele.env`](deploy/modele.env) ; retour arrière par relance d'un workflow |
+| Bonus A | Bascule directe entre [`v1.env`](deploy/v1.env) et [`v2.env`](deploy/v2.env) |
+
+Le projet est construit à partir du kit de TP [llm-lab](https://github.com/nevermind78/llm-lab), dont la présentation suit.
+
+---
+
+## Kit de TP d'origine : LLM Lab — AWS Academy
 
 Un LLM ouvert servi par Ollama sur une instance EC2, une API FastAPI, une interface web de test,
 un modèle CloudFormation et un pipeline GitHub Actions (tests, image dans ECR, déploiement).
@@ -26,7 +49,7 @@ Entraîner votre propre assistant sur vos données, dans Google Colab : [![Ouvri
 | --- | --- | --- |
 | `app/main.py` | API : `/`, `/api/health`, `/api/chat` (réponse en flux), `/api/recherche` (RAG) | 2, 7 |
 | `app/static/index.html` | Interface de discussion, avec les sources des réponses | 2, 7 |
-| `app/connaissances.md` | Connaissances de l'assistant : 53 passages sur l'école, un par paragraphe | 7 |
+| `app/connaissances.md` | Connaissances de l'assistant : 19 passages sur le Tunis Marriott Hotel, un par paragraphe | 7 |
 | `app/Dockerfile`, `docker-compose.yml` | Image de l'API, pile Ollama + API | 2, 3 |
 | `tests/` | 12 tests avec un faux serveur de modèle et de faux embeddings | 5 |
 | `infra/stack.yaml` | CloudFormation : groupe de sécurité + instance auto-configurée | 4 |
