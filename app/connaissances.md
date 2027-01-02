@@ -1,73 +1,47 @@
-cat > app/connaissances.md <<'EOF'
 # Connaissances de SmartHotel AI
 
-> Données fictives pour le projet universitaire.
+> Hôtel réel : Tunis Marriott Hotel. Projet étudiant, non affilié à Marriott.
+> Sources officielles, consultées le 2 janvier 2027 :
+> https://www.marriott.com/en-us/hotels/tunmc-tunis-marriott-hotel/rooms/
+> https://www.marriott.com/en-us/hotels/tunmc-tunis-marriott-hotel/dining/
+> N'ajouter ici que des informations vérifiées sur le site officiel.
 
-## Présentation
+## Présentation et contact
 
-SmartHotel est un hôtel quatre étoiles situé à Sousse en Tunisie.
+L'hôtel est le Tunis Marriott Hotel, situé au Centre Urbain Nord, Zohra Faiza, 1082 Tunis, en Tunisie.
 
-La réception de SmartHotel est ouverte 24 heures sur 24 et 7 jours sur 7.
+Le numéro de téléphone du Tunis Marriott Hotel est le +216 31 220 022.
 
-## Chambres et tarifs
+SmartHotel AI est l'assistant d'un projet étudiant. Il n'est pas un service officiel de Marriott et ne peut pas faire de réservation.
 
-La chambre simple coûte 120 DT par nuit pour une personne.
+## Chambres
 
-La chambre double coûte 180 DT par nuit pour deux personnes.
+Le Tunis Marriott Hotel compte 199 chambres et suites.
 
-La suite coûte 280 DT par nuit et dispose d'un salon privé.
+Les chambres sont équipées d'une Smart TV, de fauteuils confortables et de prises électriques, et bénéficient de la lumière naturelle.
 
-Le petit-déjeuner est inclus dans le tarif de toutes les chambres.
+L'hôtel propose des chambres supérieures, des suites junior, des suites, une suite présidentielle et une suite diplomatique.
 
-## Arrivée et départ
+Le site officiel indique qu'aucune chambre accessible aux personnes à mobilité réduite n'est disponible dans cet hôtel.
 
-Le check-in commence à 14h00.
+## Restaurants et bars
 
-Le check-out doit être effectué avant 12h00.
+Le restaurant L'Urbain sert une cuisine internationale sous forme de buffet, tous les jours de 6h30 à 22h30. La tenue est décontractée.
 
-Le départ tardif est possible selon la disponibilité avec un supplément de 40 DT.
+Le restaurant L'Onzième Grill est un grill situé sur le toit, au 11e étage. Il est ouvert tous les jours de 19h00 à 23h30. La tenue est décontractée.
 
-## Réservation et annulation
+Le bar L'Onzième Bar sert des tapas et des cocktails tous les jours de 17h00 à 23h30. La tenue est chic décontractée.
 
-Les réservations peuvent être effectuées auprès de la réception.
+Le Lobby Lounge, appelé aussi The Great Room, est ouvert tous les jours de 6h30 à 23h00. La tenue est décontractée.
 
-L'annulation est gratuite jusqu'à 48 heures avant l'arrivée.
+Pour réserver une table dans un restaurant de l'hôtel, le numéro est le +216 52 961 628. La réservation est aussi possible en ligne depuis le site officiel.
 
-## Restaurant
+## Petit-déjeuner et service en chambre
 
-Le petit-déjeuner est servi de 7h00 à 10h00.
+Le petit-déjeuner est payant. Il est servi à L'Urbain et au Lobby Lounge.
 
-Le déjeuner est servi de 12h00 à 15h00.
+Le service en chambre (room service) est disponible 24 heures sur 24.
 
-Le dîner est servi de 19h00 à 22h30.
+## Tarifs et réservation
 
-## Services
-
-Le Wi-Fi est gratuit dans toutes les chambres et les espaces communs.
-
-Le parking est gratuit pour les clients de SmartHotel.
-
-La piscine est ouverte tous les jours de 8h00 à 20h00.
-
-Le spa est ouvert de 10h00 à 19h00.
-
-La salle de sport est ouverte de 6h00 à 22h00.
-
-Une navette vers l'aéroport est disponible sur réservation pour 60 DT.
-
-Le service de chambre est disponible 24 heures sur 24.
-
-## Conditions
-
-Les animaux domestiques ne sont pas autorisés.
-
-Toutes les chambres sont non-fumeurs.
-
-Les paiements sont acceptés en espèces et par carte bancaire.
-EOF
-
-## Événements
-
-SmartHotel organise une soirée musicale le 15 janvier 2027,
-de 20h00 à 23h00, au restaurant principal de l'hôtel.
-L'entrée est gratuite pour les clients de SmartHotel.
+Les tarifs des chambres changent selon les dates. Le prix exact se consulte sur le site officiel marriott.com ou par téléphone au +216 31 220 022.
