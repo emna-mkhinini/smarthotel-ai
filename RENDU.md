@@ -169,7 +169,7 @@ Le bucket `llm-lab-modeles-115345364139` est versionné. Le modèle v1 (1,9 Gio)
 
 ![API et Ollama : eps-assistant:v1 prêt](captures/22-v1-actif.png)
 
-Le premier téléchargement automatique de v1 a eu lieu pendant le workflow #13 (commit `a2d5469`) : téléchargement depuis S3, empreinte `OK`, puis création dans Ollama, en 41 s. Ce workflow a ensuite échoué à l'étape de vérification (section 7). Le workflow #14 a donc trouvé v1 déjà présent. La capture de l'en-tête web de v1 n'est pas disponible; l'API confirme le modèle versionné en service.
+Le premier téléchargement automatique de v1 a eu lieu pendant le workflow #13 (commit `a2d5469`) : téléchargement depuis S3, empreinte `OK`, puis création dans Ollama, en 41 s. Ce workflow a ensuite échoué à l'étape de vérification (section 7). Le workflow #14 a donc trouvé v1 déjà présent. L'API confirme le modèle versionné en service. L'en-tête web avec `eps-assistant:v1` a été capturé plus tard, lors de la bascule directe (section 11).
 
 **Premier téléchargement automatique de v1 : SHA-256 OK**
 
@@ -321,6 +321,32 @@ La base de connaissances finale concerne le Tunis Marriott Hotel. Les sources d�
 
 **Limite :** la réponse sur la navette a ajouté des coordonnées non confirmées; elles ne figurent pas dans la base documentaire. Le passage sur la navette a ensuite été complété avec le numéro de l'hôtel (commit `ccde577`). Lors d'un nouveau test, la réponse donne 55 DT et le numéro de la base, sans coordonnées ajoutées. Un seul essai ne garantit pas toutes les réponses. Les scores de similarité ne garantissent pas la vérité de chaque phrase. Les six réponses sont des observations du chatbot; la base complète et les conditions tarifaires doivent rester vérifiables sur le site officiel.
 
-## 11. État du rendu
+## 11. Bonus A — Bascule directe entre v1 et v2
 
-Le travail technique est démontré par les captures disponibles, avec les réserves de preuve signalées aux sections 1, 3 et 5 (interface à la création initiale, en-têtes web du Lab 6 et de v1). Le bonus de bascule directe entre v1 et v2 depuis l'instance et le bonus de fine-tuning personnel sur Colab ne sont pas revendiqués. Les sources et consignes de référence sont dans le [guide officiel d'évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md).
+L'API renvoie le nom du modèle dans l'en-tête `X-Modele`, et l'interface l'affiche sous chaque réponse. Les profils `deploy/v1.env` et `deploy/v2.env` décrivent les deux modèles, avec le même prompt hôtelier. Le script `deploy/deployer_modele.sh` accepte un profil en argument; sans argument, il lit toujours `deploy/modele.env`.
+
+```bash
+bash deploy/deployer_modele.sh deploy/v1.env && (cd /opt/llm && docker compose up -d --no-build)
+```
+
+Les deux modèles étaient déjà dans Ollama : aucun téléchargement n'a eu lieu et le conteneur de l'application a redémarré en 1,1 s (v1) et 1,3 s (v2). Il faut ensuite attendre le calcul de l'index du RAG. Les commandes ont été lancées depuis le dossier de travail du runner, qui contient la dernière version du dépôt.
+
+**Bascule vers v1 puis vers v2 depuis l'instance**
+
+![Bascule vers v1 puis vers v2 depuis l'instance](captures/46-bascule-directe.png)
+
+**Réponse signée mon-assistant:v2**
+
+![Réponse signée mon-assistant:v2](captures/47-reponse-signee-v2.png)
+
+**Même question, réponse signée eps-assistant:v1**
+
+![Même question, réponse signée eps-assistant:v1](captures/48-reponse-signee-v1.png)
+
+Les deux réponses sont identiques et s'appuient sur les mêmes passages : sur cette question, l'information vient du RAG et non du modèle.
+
+**Pourquoi préférer la bascule par commit en production ?** Le commit garde une trace (auteur, date, modèle), passe par les tests et le contrôle du pipeline, et peut être rejoué pour un retour arrière. La bascule directe modifie seulement le fichier `.env` de l'instance : Git ne la connaît pas, et le déploiement suivant l'écrase. Elle reste utile pour une démonstration ou une comparaison rapide.
+
+## 12. État du rendu
+
+Le travail technique est démontré par les captures disponibles, avec les réserves de preuve signalées aux sections 1 et 3 (interface à la création initiale, en-tête web du Lab 6). Le bonus A (bascule directe) est présenté à la section 11. Le bonus B (fine-tuning personnel sur Colab) n'est pas revendiqué. Les sources et consignes de référence sont dans le [guide officiel d'évaluation](https://github.com/nevermind78/llm-lab/blob/main/docs/evaluation/README.md).
